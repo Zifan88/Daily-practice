@@ -66,3 +66,15 @@ def test_edit_task_empty_title(capsys):
     todo.edit_task(1, "   ")
     assert todo.tasks[0]["title"] == "Keep me"
     assert "Title cannot be empty." in capsys.readouterr().out
+
+
+
+def test_clear_completed():
+    todo.add_task("Task A")
+    todo.add_task("Task B")
+    todo.add_task("Task C")
+    todo.mark_done(1)
+    todo.mark_done(3)
+    todo.clear_completed()
+    assert len(todo.tasks) == 1
+    assert todo.tasks[0]["title"] == "Task B"

@@ -64,6 +64,15 @@ def edit_task(number, new_title):
     print(f"Edited: '{old_title}' -> '{new_title}'")
 
 
+def clear_completed():
+    global tasks
+    before = len(tasks)
+    tasks[:] = [t for t in tasks if not t["done"]]
+    removed = before - len(tasks)
+    save_tasks()
+    print(f"Cleared {removed} completed task(s).")
+
+
 if __name__ == "__main__":
     load_tasks()
     print("Tasks loaded from file:")
